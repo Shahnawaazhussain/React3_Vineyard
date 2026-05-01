@@ -1,38 +1,228 @@
-.App {
-  text-align: center;
+:root {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #222;
+  background: #f7f7f9;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+html,
+body,
+#root {
+  min-height: 100%;
+  margin: 0;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
+.app-container {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  background: #1f2937;
+  color: #ffffff;
+  padding: 1rem 1.5rem;
+}
+
+.navbar-brand {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.nav-links {
+  display: flex;
+  gap: 1rem;
+}
+
+.nav-link {
+  color: #d1d5db;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.nav-link.active,
+.nav-link:hover {
+  color: #ffffff;
+}
+
+.main-content {
+  flex: 1;
+  padding: 1.5rem;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.page-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+}
+
+.page-header h1 {
+  margin: 0;
+  font-size: clamp(2rem, 2.5vw, 2.75rem);
+}
+
+.page-header p {
+  margin: 0.5rem 0 0;
+  color: #4b5563;
+}
+
+.search-form {
+  display: flex;
+  width: min(100%, 420px);
+  gap: 0.5rem;
+}
+
+.search-input {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.75rem;
+  outline: none;
+}
+
+.search-button {
+  padding: 0.75rem 1rem;
+  border: none;
+  border-radius: 0.75rem;
+  background: #2563eb;
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.book-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.book-card-link {
+  text-decoration: none;
+  color: inherit;
+}
+
+.book-card {
+  background: #ffffff;
+  border-radius: 1rem;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  height: 400px;
+  width: 200px;
+}
+
+.book-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 36px rgba(15, 23, 42, 0.12);
+}
+
+.book-image {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  background: #e2e8f0;
+}
+
+.book-card-content {
+  padding: 1rem;
+}
+
+.book-card-content h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.1rem;
+}
+
+.book-card-content p {
+  margin: 0;
+  color: #4b5563;
+  font-size: 0.95rem;
+}
+
+.status-message {
+  padding: 1rem;
+  border-radius: 0.75rem;
+  background: #ffffff;
+  color: #334155;
+  border: 1px solid #e2e8f0;
+}
+
+.status-message.error {
+  border-color: #fca5a5;
+  background: #fef2f2;
+  color: #991b1b;
+}
+
+.detail-page .detail-card {
+  display: grid;
+  grid-template-columns: minmax(250px, 320px) 1fr;
+  gap: 2rem;
+  background: #ffffff;
+  padding: 2rem;
+  border-radius: 1.25rem;
+  box-shadow: 0 18px 36px rgba(15, 23, 42, 0.08);
+}
+
+.detail-image {
+  width: 100%;
+  border-radius: 1rem;
+  object-fit: cover;
+}
+
+.detail-info h1 {
+  margin-top: 0;
+}
+
+.detail-authors,
+.detail-meta,
+.detail-description {
+  margin: 0.75rem 0;
+  line-height: 1.6;
+}
+
+.detail-meta strong {
+  color: #111827;
+}
+
+.favorite-button {
+  margin-top: 1.25rem;
+}
+
+.custom-button {
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  padding: 0.85rem 1.25rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 0.85rem;
+  cursor: pointer;
+  background: #2563eb;
+  color: #ffffff;
+  transition: background-color 0.2s ease;
 }
 
-.App-link {
-  color: #61dafb;
+.custom-button:hover {
+  background: #1d4ed8;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
+@media (max-width: 860px) {
+  .detail-page .detail-card {
+    grid-template-columns: 1fr;
   }
 }

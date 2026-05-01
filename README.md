@@ -1,70 +1,88 @@
-# Getting Started with Create React App
+📚 Interactive Book Showcase (React App)
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+📌 Overview
 
-## Available Scripts
+The Interactive Book Showcase is a React-based web application that allows users to explore books using a public API. Users can search for books, view detailed information, and manage their favorite selections with persistent storage.
 
-In the project directory, you can run:
+This project demonstrates practical use of React concepts such as hooks, routing, state management, and API integration.
 
-### `npm start`
+🎯 Objective
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Build a fully functional React application that:
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+- Fetches book data from an external API
+- Displays books in a user-friendly interface
+- Provides search and filtering functionality
+- Allows users to mark and store favorite books
+- Navigates between multiple pages using routing
 
-### `npm test`
+🚀 Features
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+📖 Book List Page (/)
+- Fetches books using API on component mount
+- Displays:
+  - Book title
+  - Cover image
+- Search functionality:
+  - Filter by title or author (case-insensitive)
+  - Real-time or button-based search
+- Handles:
+ - Loading state
+ - Error state
+- Clickable books redirect to detail page
 
-### `npm run build`
+🔍 Book Detail Page (/books/:id)
+- Fetches a specific book using its ID
+- Displays:
+ - Title
+ - Author(s)
+ - Description
+ - Cover image
+- Add to Favorites:
+ - Stored using localStorage
+ - UI updates dynamically based on favorite status
+- Includes loading and error handling
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+⭐ Favorites Page (/favorites)
+- Displays all favorited books
+- Retrieves saved book IDs from localStorage
+- Fetches and renders books similar to the main list
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+🧩 Reusable Components
+- BookCard – displays individual book
+- Custom buttons and UI elements
+- Modular structure for scalability and maintainability
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+🧭 Navigation Bar
+- Provides links to:
+ - Home (/)
+ - Favorites (/favorites)
+- Implemented using React Router
 
-### `npm run eject`
+📂 Project Structure (Suggested)
+src/
+│── components/
+│   ├── BookCard.js
+│   ├── Navbar.js
+│
+│── pages/
+│   ├── Home.js
+│   ├── BookDetails.js
+│   ├── Favorites.js
+│
+│── App.js
+│── index.js
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+⚙️ Installation & Setup
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+# Clone repository
+git clone <your-repo-link>
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+# Navigate to project
+cd interactive-book-showcase
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+# Install dependencies
+npm install
 
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+# Start development server
+npm start
